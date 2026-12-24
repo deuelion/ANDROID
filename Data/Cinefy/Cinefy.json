@@ -1,0 +1,13 @@
+{
+  "packageName": "com.elite_robust_ontology_.cinefy",
+  "appName": "Cinefy",
+  "appCode": 1,
+  "appVersion": "1",
+  "sdkMin": 14,
+  "sdkCompile": 35,
+  "appIconUrl": "https://drive.usercontent.google.com/download?id=1ZzL1daIuTkFNYEXtU_97HMk9CJL_z7Pc&export=download&confirm=t",
+  "splashScreenUrl": "https://drive.usercontent.google.com/download?id=1ZzL1daIuTkFNYEXtU_97HMk9CJL_z7Pc&export=download&confirm=t",
+  "backgroundUrl": "https://drive.usercontent.google.com/download?id=1sxT29Mrs62NMe-hQSGWrpALqR4xaJl90&export=download&confirm=t",
+  "colorBlack": "#000000",
+  "colorPrimary": "#FFFFFF"
+}

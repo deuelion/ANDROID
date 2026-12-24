@@ -1,0 +1,13 @@
+{
+  "packageName": "com.elite_robust_ontology_.shylan_siraj_fashionz",
+  "appName": "S&S Fashionz",
+  "appCode": 1,
+  "appVersion": "1",
+  "sdkMin": 14,
+  "sdkCompile": 35,
+  "appIconUrl": "https://drive.usercontent.google.com/download?id=1X6Jj_wOSwH3f4oSng8W4GgL_Z5xgpI3z&export=download&confirm=t",
+  "splashScreenUrl": "https://drive.usercontent.google.com/download?id=1X6Jj_wOSwH3f4oSng8W4GgL_Z5xgpI3z&export=download&confirm=t",
+  "backgroundUrl": "https://drive.usercontent.google.com/download?id=1O7xlcUneyLvMMP--pLF9L2RYCSkP6-GV&export=download&confirm=t",
+  "colorBlack": "#000000",
+  "colorPrimary": "#FFFFFF"
+}

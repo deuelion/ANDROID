@@ -1,0 +1,13 @@
+{
+  "packageName": "com.elite_robust_ontology_.social_lite",
+  "appName": "Socialite",
+  "appCode": 1,
+  "appVersion": "1",
+  "sdkMin": 14,
+  "sdkCompile": 35,
+  "appIconUrl": "https://drive.usercontent.google.com/download?id=1zfDkf40BVEz2hOcqETCsirQTm9pXWD4z&export=download&confirm=t",
+  "splashScreenUrl": "https://drive.usercontent.google.com/download?id=1zfDkf40BVEz2hOcqETCsirQTm9pXWD4z&export=download&confirm=t",
+  "backgroundUrl": "https://drive.usercontent.google.com/download?id=1ZB-qRepuyF-cfxu-pxC-4eWlZVDLdN01&export=download&confirm=t",
+  "colorBlack": "#000000",
+  "colorPrimary": "#FFFFFF"
+}

@@ -1,0 +1,13 @@
+{
+  "packageName": "com.elite_robust_ontology_.general",
+  "appName": "Wemali",
+  "appCode": 1,
+  "appVersion": "1",
+  "sdkMin": 16,
+  "sdkCompile": 34,
+  "appIconUrl": "https://drive.google.com/uc?export=download&id=174hhepMEWIn4fqtC3XYcWAOp1M8t3Y-u",
+  "splashScreenUrl": "https://drive.google.com/uc?export=download&id=174hhepMEWIn4fqtC3XYcWAOp1M8t3Y-u",
+  "backgroundUrl": "https://drive.google.com/uc?export=download&id=1cMJr9mGUiKvWcoXef6Sj5HX_tKWvw8jG",
+  "colorBlack": "#000000",
+  "colorPrimary": "#FFFFFF"
+}

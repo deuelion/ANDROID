@@ -1,0 +1,212 @@
+import groovy.json.JsonSlurper
+import java.util.Properties
+import java.net.URL
+apply plugin: 'com.android.application'
+def configFile = rootProject.file("config.json")
+if (!configFile.exists()) {
+    throw new GradleException(
+        "config.json not found: ${configFile.absolutePath}"
+    )
+}
+def config = new JsonSlurper().parse(configFile)
+def packageName = config.packageName.toString()
+def appName = config.appName.toString()
+def appCode = config.appCode as int
+def appVersion = config.appVersion.toString()
+def sdkMin = config.sdkMin as int
+def sdkCompile = config.sdkCompile as int
+def appIconUrl = config.appIconUrl.toString()
+def splashScreenUrl = config.splashScreenUrl.toString()
+def backgroundUrl = config.backgroundUrl.toString()
+def colorBlack = config.colorBlack.toString()
+def colorPrimary = config.colorPrimary.toString()
+def keystorePropsFile = rootProject.file("signing.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+} else {
+    println("⚠️ signing.properties not found.")
+    println("Debug builds will work, but release signing requires it.")
+}
+task downloadAssets {
+    doLast {
+        def drawableDir = file(
+            "$projectDir/src/main/res/drawable"
+        )
+        if (!drawableDir.exists()) {
+            drawableDir.mkdirs()
+        }
+        def assets = [
+            [
+                name: "app_icon.png",
+                url: appIconUrl
+            ],
+            [
+                name: "splash_screen.png",
+                url: splashScreenUrl
+            ],
+            [
+                name: "back_ground.png",
+                url: backgroundUrl
+            ]
+        ]
+        println("")
+        println("==========================================")
+        println(" Downloading Application Assets")
+        println("==========================================")
+        assets.each { asset ->
+            def destination = new File(
+                drawableDir,
+                asset.name
+            )
+            println("")
+            println("Downloading: ${asset.name}")
+            println("URL: ${asset.url}")
+            try {
+                def connection = new URL(asset.url).openConnection()
+                connection.setConnectTimeout(30000)
+                connection.setReadTimeout(60000)
+                connection.setRequestProperty(
+                    "User-Agent",
+                    "Elite_Robust_Ontology_Build"
+                )
+                connection.connect()
+                connection.inputStream.withCloseable { input ->
+                    destination.withOutputStream { output ->
+                        byte[] buffer = new byte[8192]
+                        int bytesRead
+                        while ((bytesRead = input.read(buffer)) != -1) {
+                            output.write(buffer, 0, bytesRead)
+                        }
+                    }
+                }
+                if (!destination.exists() || destination.length() == 0) {
+                    throw new GradleException(
+                        "Downloaded file is empty: ${asset.name}"
+                    )
+                }
+                println(
+                    "✅ ${asset.name} downloaded successfully " +
+                    "(${destination.length()} bytes)"
+                )
+            } catch (Exception e) {
+                throw new GradleException(
+                    "❌ Failed to download ${asset.name}: ${e.message}",
+                    e
+                )
+            }
+        }
+        println("")
+        println("✅ All assets downloaded.")
+        println("==========================================")
+        println("")
+    }
+}
+task updateConfig {
+    doLast {
+        fileTree(
+            dir: "$projectDir/src/main/java",
+            include: "**/*.java"
+        ).each { javaFile ->
+
+            javaFile.text = javaFile.text.replaceAll(
+                /package\s+[^;]+;/,
+                "package ${packageName};"
+            )
+        }
+
+        println("✅ Java package names updated to ${packageName}")
+    }
+}
+android {
+    namespace packageName
+    compileSdk = sdkCompile
+    defaultConfig {
+        applicationId packageName
+        minSdk = sdkMin
+        targetSdk = sdkCompile
+        versionCode = appCode
+        versionName = appVersion
+        resValue "string", "app_name", appName
+        resValue "color", "config_black", colorBlack
+        resValue "color", "config_primary", colorPrimary
+    }
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile file(
+                    keystoreProps['storeFile']
+                )
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+                storeType "pkcs12"
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix ".apk"
+            versionNameSuffix "elite_robust_ontology_"
+        }
+        release {
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles(
+                getDefaultProguardFile(
+                    'proguard-android-optimize.txt'
+                ),
+                'proguard-rules.pro'
+            )
+        }
+    }
+    bundle {
+        language {
+            enableSplit = false
+        }
+        density {
+            enableSplit = false
+        }
+        abi {
+            enableSplit = false
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+preBuild.dependsOn downloadAssets
+preBuild.dependsOn updateConfig
+task copyAabToRoot(type: Copy) {
+    dependsOn "bundleRelease"
+    from("$buildDir/outputs/bundle/release/") {
+        include "*.aab"
+    }
+    from("$buildDir/outputs/mapping/release/") {
+        include "mapping.txt"
+    }
+    into("$rootDir/output")
+    doLast {
+        println("")
+        println("==========================================")
+        println(" ELITE ROBUST ONTOLOGY BUILD COMPLETE")
+        println("==========================================")
+        println("AAB and mapping.txt:")
+        println("${rootDir}/output")
+        println("==========================================")
+        println("")
+    }
+}
+build.finalizedBy copyAabToRoot
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}

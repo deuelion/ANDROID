@@ -1,0 +1,13 @@
+{
+  "packageName": "com.elite_robust_ontology_.bora_nourish",
+  "appName": "NutriBora",
+  "appCode": 1,
+  "appVersion": "1",
+  "sdkMin": 14,
+  "sdkCompile": 35,
+  "appIconUrl": "https://drive.google.com/uc?export=download&id=1O_tHL2oQUQVTnANZ7-cpOpYbiDuPRcc5",
+  "splashScreenUrl": "https://drive.google.com/uc?export=download&id=1tCtbiOOruxZQtYBOvgIxUXB1Jc1e6eE-",
+  "backgroundUrl": "https://drive.google.com/uc?export=download&id=1YgFNT4Y6ojgmPa6LoMv3mgEOres_6C08",
+  "colorBlack": "#000000",
+  "colorPrimary": "#FFFFFF"
+}

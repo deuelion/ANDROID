@@ -1,0 +1,13 @@
+{
+  "packageName": "com.elite_robust_ontology_.movie_lander",
+  "appName": "Movie Lander",
+  "appCode": 1,
+  "appVersion": "1",
+  "sdkMin": 14,
+  "sdkCompile": 35,
+  "appIconUrl": "https://drive.usercontent.google.com/download?id=1wVU3pN4_JaI5Z2pMPBw8EO82QmzupWw9&export=download&confirm=t",
+  "splashScreenUrl": "https://drive.usercontent.google.com/download?id=1xIAwJjemvz20m61LDiWESbPnSzkL4Q_e&export=download&confirm=t",
+  "backgroundUrl": "https://drive.usercontent.google.com/download?id=1iSoXRFN2fMOzo0Q7WlNFQzz4SThxzHWN&export=download&confirm=t",
+  "colorBlack": "#000000",
+  "colorPrimary": "#FFFFFF"
+}
