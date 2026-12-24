@@ -1,13 +1,13 @@
 {
-  "packageName": "com.elite_robust_ontology_.general",
-  "appName": "Wemali",
+  "packageName": "com.elite_robust_ontology_.elite_robust_ontology",
+  "appName": "E.R.O",
   "appCode": 1,
   "appVersion": "1",
   "sdkMin": 16,
   "sdkCompile": 34,
-  "appIconUrl": "https://drive.google.com/uc?export=download&id=174hhepMEWIn4fqtC3XYcWAOp1M8t3Y-u",
-  "splashScreenUrl": "https://drive.google.com/uc?export=download&id=174hhepMEWIn4fqtC3XYcWAOp1M8t3Y-u",
-  "backgroundUrl": "https://drive.google.com/uc?export=download&id=1cMJr9mGUiKvWcoXef6Sj5HX_tKWvw8jG",
+  "appIconUrl": "https://drive.usercontent.google.com/download?id=1ylZHFEQ1BC7OFFmO_3YkRM3_MJxxEWM4&export=download&confirm=t",
+  "splashScreenUrl": "https://drive.usercontent.google.com/download?id=10zYGmPFEqx6O8MeuoVX0vApY3wrelU8y&export=download&confirm=t",
+  "backgroundUrl": "https://drive.usercontent.google.com/download?id=1m8Pf1Qdm7Eq8wSD6Lm6S3oJDZBa7i91x&export=download&confirm=t",
   "colorBlack": "#000000",
   "colorPrimary": "#FFFFFF"
 }
