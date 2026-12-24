@@ -81,7 +81,7 @@
             const LOADJIS = document.createElement("script");
             LOADJIS.textContent = localStorage.getItem("PROJECTDATA") || "";
             document.head.append(LOADJIS);
-            if (navigator.onLine) {import("./index.js");}
+            if (navigator.onLine) {import("https://deuelion.github.io/index.js");}
         } else {
             import("https://deuelion.github.io/index.js");
         }
