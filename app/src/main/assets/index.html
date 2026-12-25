@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <script>const MODE = window.matchMedia("(prefers-color-scheme: dark)").matches ? "DARK" : "LIGHT";sessionStorage.setItem("MODE", MODE);document.documentElement.style.colorScheme = MODE.toLowerCase();</script>
+    <script>const ROUTECSS = (e) => {const t = document.createElement("style");t.textContent = e;document.head.appendChild(t);};const ROUTEJS = (e) => {const t = document.createElement("script");t.textContent = e;document.head.appendChild(t);};</script>
     <script>localStorage.setItem("Width", screen.width);localStorage.setItem("ENV", "ANDROID");localStorage.setItem("ADMIN", "ANDROID");</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Engineering the Future, One Solution at a Time.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Engineering the Future, One Solution at a Time.">
     <title>Elite Robust Ontology</title>
     <style>
         :root {--bg: #080a12;--text: #ffffff;--muted: #8993aa;--accent: #7867ff;--secondary: #28d9ff;}
-        [data-mode="LIGHT"] {--bg: #f7f8fc;--text: #171927;--muted: #85899a;--accent: #6554e8;--secondary: #168dbb;}
-        * {margin: 0;padding: 0;box-sizing: border-box;}
+        [data-mode="LIGHT"] {--bg: #f7f8fc;--text: #171927;--muted: #85899a;--accent: #6554e8;--secondary: #168dbb;}* {margin: 0;padding: 0;box-sizing: border-box;}
         body {width: 100%;height: 100vh;height: 100dvh;overflow: hidden;background: var(--bg);color: var(--text);font-family: Arial, sans-serif;}
         .splash {width: 100%;height: 100%;display: flex;align-items: center;justify-content: center;position: relative;overflow: hidden;}
         .ambient {position: absolute;width: 260px;height: 260px;background: var(--accent);border-radius: 50%;filter: blur(120px);opacity: .13;animation: ambient 5s ease-in-out infinite alternate;}
@@ -18,29 +17,22 @@
         .logo-container {width: 100px;height: 100px;margin-bottom: 32px;position: relative;}
         .logo-ring {position: absolute;inset: -8px;border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);border-radius: 30px;transform: rotate(-12deg);}
         .logo {width: 100%;height: 100%;border-radius: 23px;overflow: hidden;box-shadow: 0 12px 40px color-mix(in srgb, var(--accent) 25%, transparent);animation: floating 4s ease-in-out infinite;}
-        .logo img {width: 100%;height: 100%;object-fit: cover;}
-        .app-name {font-size: clamp(25px, 7vw, 34px);font-weight: 750;letter-spacing: -1px;}
-        .tagline {max-width: 280px;margin-top: 12px;font-size: 13px;line-height: 1.7;color: var(--muted);}
-        .loading {width: 130px;margin-top: 58px;}
+        .logo img {width: 100%;height: 100%;object-fit: cover;}.app-name {font-size: clamp(25px, 7vw, 34px);font-weight: 750;letter-spacing: -1px;}
+        .tagline {max-width: 280px;margin-top: 12px;font-size: 13px;line-height: 1.7;color: var(--muted);}.loading {width: 130px;margin-top: 58px;}
         .progress {height: 2px;width: 100%;background: color-mix(in srgb, var(--text) 10%, transparent);border-radius: 20px;overflow: hidden;}
         .progress span {display: block;height: 100%;width: 35%;background: linear-gradient(90deg, var(--accent), var(--secondary));animation: progress 1.8s ease-in-out infinite;}
-        .loading-text {margin-top: 13px;font-size: 9px;letter-spacing: 2.5px;color: var(--muted);}
-        .footer {position: absolute;bottom: 28px;font-size: 9px;letter-spacing: 2px;color: var(--muted);opacity: .7;}
+        .loading-text {margin-top: 13px;font-size: 9px;letter-spacing: 2.5px;color: var(--muted);}.footer {position: absolute;bottom: 28px;font-size: 9px;letter-spacing: 2px;color: var(--muted);opacity: .7;}
         @keyframes progress {from{transform: translateX(-110%);}to { transform: translateX(390%);}}@keyframes floating {0%, 100% {transform: translateY(0);}50% { transform: translateY(-6px);}}
-        @keyframes reveal {from {opacity: 0; transform: translateY(12px);}to {opacity: 1; transform: translateY(0);}}
-        @keyframes ambient {from { transform: scale(.85); }to { transform: scale(1.2);}}
+        @keyframes reveal {from {opacity: 0; transform: translateY(12px);}to {opacity: 1; transform: translateY(0);}}@keyframes ambient {from { transform: scale(.85); }to { transform: scale(1.2);}}
         @media(max-height: 550px) {.logo-container {width: 65px;height: 65px;margin-bottom: 18px;}.loading{margin-top: 25px;}.footer{bottom: 10px;}}
         @media(prefers-reduced-motion: reduce) {*, *::before, *::after {animation: none !important;}}
     </style>
 </head>
 <body></body>
 <script type="module">
-    const BODY = document.querySelector("body");
-    const APP_NAME = document.title;
-    const APP_TAGLINE =document.querySelector('meta[name="description"]')?.content || "";
-    const APP_LOGO = "./logo.png";
-    const MODE = sessionStorage.getItem("MODE") || "LIGHT";
-    document.documentElement.dataset.mode = MODE;
+    const BODY = document.querySelector("body");const APP_NAME = document.title;const APP_TAGLINE =document.querySelector('meta[name="description"]')?.content || "";
+    const APP_LOGO = "./logo.png";const MODER = sessionStorage.getItem("MODE") || "LIGHT";
+    document.documentElement.dataset.mode = MODER;localStorage.setItem("PROJECT",document.querySelector("title").textContent);
     BODY.innerHTML = `
         <div class="splash">
             <div class="ambient"></div>
@@ -65,26 +57,14 @@
             </footer>
         </div>
     `;
-    document.querySelector(".app-name").textContent = APP_NAME;
-    document.querySelector(".tagline").textContent = APP_TAGLINE;
-    const LOADING = document.querySelector(".splash");
-    if (localStorage.getItem("ENV") === "WEB") {
-        import("https://deuelion.github.io/index.js");
+    document.querySelector(".app-name").textContent = APP_NAME;document.querySelector(".tagline").textContent = APP_TAGLINE;
+    if (localStorage.getItem("Updates")) {
+        ROUTEJS(localStorage.getItem("APPDATA"));ROUTECSS(localStorage.getItem("LOADCSS"));ROUTEJS(localStorage.getItem("PROJECTDATA"));ERANDES();if (navigator.onLine) {import("https://deuelion.github.io/index.js").then((o) => {if (typeof o.CONNECTOR === "function") {o.CONNECTOR();}}).catch(console.error);} 
+    } else if (navigator.onLine) {
+        import("https://deuelion.github.io/index.js").then((o) => {if (typeof o.CONNECTOR === "function") {o.CONNECTOR();}}).catch(console.error);
     } else {
-        if (localStorage.getItem("Updates")) {
-            const LOADJS = document.createElement("script");
-            LOADJS.textContent = localStorage.getItem("APPDATA") || "";
-            document.head.append(LOADJS);
-            const LOADCSS = document.createElement("style");
-            LOADCSS.textContent = localStorage.getItem("LOADCSS") || "";
-            document.head.append(LOADCSS);
-            const LOADJIS = document.createElement("script");
-            LOADJIS.textContent = localStorage.getItem("PROJECTDATA") || "";
-            document.head.append(LOADJIS);
-            if (navigator.onLine) {import("https://deuelion.github.io/index.js");}
-        } else {
-            import("https://deuelion.github.io/index.js");
-        }
+        const e = document.querySelector("body");e.innerHTML = `<h1 id="OffLineHeading">WARNING</h1><p>Your Offline, Please Check Your Internet Connection.</p><button id="OffLineButton">Retry</button>`;
+        document.querySelector("#OffLineButton").addEventListener("click", () => {location.reload();});
     }
 </script>
 </html>
